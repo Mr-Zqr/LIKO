@@ -1,0 +1,15 @@
+<launch>
+  <!-- Same as launch/mapping_velodyne.launch (velodyne.yaml + identical node params), without RViz and
+       without saving the accumulated dense map to PCD (it is kept in memory for the whole run). -->
+  <arg name="pcd_save" default="false" />
+  <rosparam command="load" file="$(find liko)/config/velodyne.yaml" />
+  <param name="pcd_save/pcd_save_en" type="bool" value="$(arg pcd_save)" />
+  <param name="feature_extract_enable" type="bool" value="1"/>
+  <param name="point_filter_num" type="int" value="4"/>
+  <param name="max_iteration" type="int" value="3" />
+  <param name="filter_size_surf" type="double" value="0.5" />
+  <param name="filter_size_map" type="double" value="0.5" />
+  <param name="cube_side_length" type="double" value="1000" />
+  <param name="runtime_pos_log_enable" type="bool" value="0" />
+  <node pkg="liko" type="liko_se" name="laserMapping" output="log" />
+</launch>
